@@ -1,5 +1,6 @@
 package com.mars.consistentexpcost.mixin;
 
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.inventory.EnchantmentMenu;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +25,7 @@ public abstract class EnchantmentMenuMixin {
     public int[] costs;
 
     @Inject(at = @At("HEAD"), method = "getEnchantmentList")
-    public void getEnchantmentList(RegistryAccess registryAccess, ItemStack stack, int slot, int cost, CallbackInfoReturnable<List<EnchantmentInstance>> cir) {
+    public void getEnchantmentList(HolderGetter.Provider access, ItemStack itemStack, int slot, int enchantmentCost, CallbackInfoReturnable<List<EnchantmentInstance>> cir) {
         if (use_minimal_exp_cost) return;
 
         int newCost = getMinimumLevelForXp(set_level_cost * (slot + 1));
